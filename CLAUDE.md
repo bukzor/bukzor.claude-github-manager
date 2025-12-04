@@ -1,3 +1,8 @@
+--- # workaround: anthropics/claude-code#13003
+depends:
+  - skills/llm.d
+---
+
 # GitHub Manager
 
 Tools and knowledge for managing bukzor's GitHub presence.
