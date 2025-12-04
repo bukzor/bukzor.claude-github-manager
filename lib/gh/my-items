@@ -1,0 +1,82 @@
+#!/bin/bash
+set -euo pipefail
+
+onerror() {
+  error="$?"
+  echo >&2 "ERROR($error)"
+  exit "$error"
+}
+trap onerror ERR
+
+if (( ${DEBUG:-0} > 0 )); then
+  set -x
+fi
+
+LIMIT="${1:-20}"
+
+# Bots to ignore when finding lastActor
+BOTS='["github-actions", "codecov-commenter", "codecov", "dependabot", "renovate"]'
+
+# GraphQL query: fetch open issues/PRs authored by me, with recent comments/reviews
+QUERY='
+query($limit: Int!, $cursor: String) {
+  search(
+    query: "author:@me state:open"
+    type: ISSUE
+    first: $limit
+    after: $cursor
+  ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      ... on Issue {
+        __typename
+        url
+        title
+        updatedAt
+        author { login }
+        repository { nameWithOwner }
+        comments(last: 10) {
+          nodes { author { login } }
+        }
+      }
+      ... on PullRequest {
+        __typename
+        url
+        title
+        updatedAt
+        author { login }
+        repository { nameWithOwner }
+        comments(last: 10) {
+          nodes { author { login } }
+        }
+        latestReviews(last: 5) {
+          nodes { author { login } }
+        }
+      }
+    }
+  }
+}
+'
+
+gh api graphql \
+  -f query="$QUERY" \
+  -F limit="$LIMIT" |
+jq --argjson bots "$BOTS" '
+  def lastHuman($arr):
+    [$arr[].author.login | select(. as $l | $bots | index($l) | not)] | last;
+  .data.search.nodes[] | {
+    type: .__typename,
+    url,
+    title,
+    repository: .repository.nameWithOwner,
+    updatedAt,
+    author: .author.login,
+    lastActor: (
+      lastHuman(.latestReviews.nodes // [])
+      // lastHuman(.comments.nodes)
+      // .author.login
+    )
+  }'

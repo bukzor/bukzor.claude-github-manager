@@ -24,7 +24,12 @@ lib/gh/                 # scripts (fetch tools)
 ## Quick Start
 
 ```bash
-# See current state
+# What needs my attention?
+lib/gh/action-items          # items where lastActor != me (excludes sentry)
+EXCLUDE='' lib/gh/action-items  # include all repos
+
+# Raw data
+lib/gh/my-items              # all open issues/PRs with lastActor
 lib/gh/notifications
 lib/gh/my-prs
 lib/gh/review-requests
@@ -33,6 +38,10 @@ lib/gh/review-requests
 # → maintenance-actions.d/triage-notifications.md
 # → maintenance-actions.d/triage-review-requests.md
 ```
+
+## Conventions
+
+- New scripts/tools go under `lib/` (not inline in conversation)
 
 ## Navigation
 
