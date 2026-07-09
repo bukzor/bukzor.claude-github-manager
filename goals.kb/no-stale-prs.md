@@ -1,5 +1,5 @@
 ---
-principle: principles.d/momentum.md
+principle: principles.kb/momentum.md
 priority: high
 metrics:
   - name: PR age

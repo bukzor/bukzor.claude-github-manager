@@ -1,9 +1,9 @@
-# Maintaining maintenance-actions.d/
+# Maintaining maintenance-actions.kb/
 
 Each file requires frontmatter:
 ```yaml
 ---
-goal: goals.d/xxx.md
+goal: goals.kb/xxx.md
 frequency: daily | weekly | monthly | as-needed
 duration: "estimated time"
 ---

@@ -1,5 +1,5 @@
 ---
-goal: goals.d/fast-review-turnaround.md
+goal: goals.kb/fast-review-turnaround.md
 frequency: daily
 duration: "5-15 min"
 ---

@@ -10,15 +10,15 @@ Tools and knowledge for managing bukzor's GitHub presence.
 ## Architecture
 
 ```
-principles.d/           # why (stable, abstract)
+principles.kb/           # why (stable, abstract)
     ↓ informs
-goals.d/                # what (concrete, measurable)
+goals.kb/                # what (concrete, measurable)
     ↓ achieved via
-maintenance-actions.d/  # how (procedures)
+maintenance-actions.kb/  # how (procedures)
     ↓ operates on
-github.d/               # data (live + curated)
+github.d/                # data (live + curated)
     ↑ populated by
-lib/gh/                 # scripts (fetch tools)
+lib/gh/                  # scripts (fetch tools)
 ```
 
 ## Quick Start
@@ -35,8 +35,8 @@ lib/gh/my-prs
 lib/gh/review-requests
 
 # Run triage
-# → maintenance-actions.d/triage-notifications.md
-# → maintenance-actions.d/triage-review-requests.md
+# → maintenance-actions.kb/triage-notifications.md
+# → maintenance-actions.kb/triage-review-requests.md
 ```
 
 ## Conventions
@@ -45,5 +45,5 @@ lib/gh/review-requests
 
 ## Navigation
 
-Browse `principles.d/` for the "why". Each goal in `goals.d/` links to its
-principle. Each action in `maintenance-actions.d/` links to its goal.
+Browse `principles.kb/` for the "why". Each goal in `goals.kb/` links to its
+principle. Each action in `maintenance-actions.kb/` links to its goal.

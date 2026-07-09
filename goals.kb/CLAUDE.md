@@ -1,9 +1,9 @@
-# Maintaining goals.d/
+# Maintaining goals.kb/
 
 Each file requires frontmatter:
 ```yaml
 ---
-principle: principles.d/xxx.md
+principle: principles.kb/xxx.md
 priority: high | medium | low
 metrics:
   - name: "metric name"

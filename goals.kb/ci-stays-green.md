@@ -1,5 +1,5 @@
 ---
-principle: principles.d/protect-through-action.md
+principle: principles.kb/protect-through-action.md
 priority: medium
 metrics:
   - name: failing CI on owned repos

@@ -1,4 +1,4 @@
-# Maintaining notifications.d/
+# Maintaining notifications.kb/
 
 Add notifications requiring deferred action. Remove when handled.
 

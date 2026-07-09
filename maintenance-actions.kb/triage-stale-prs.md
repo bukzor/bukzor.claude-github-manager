@@ -1,5 +1,5 @@
 ---
-goal: goals.d/no-stale-prs.md
+goal: goals.kb/no-stale-prs.md
 frequency: weekly
 duration: "15-30 min"
 ---

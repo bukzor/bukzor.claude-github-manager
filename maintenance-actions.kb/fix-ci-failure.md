@@ -1,5 +1,5 @@
 ---
-goal: goals.d/ci-stays-green.md
+goal: goals.kb/ci-stays-green.md
 frequency: as-needed
 duration: "varies"
 ---

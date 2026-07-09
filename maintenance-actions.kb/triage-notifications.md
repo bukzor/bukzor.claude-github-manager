@@ -1,5 +1,5 @@
 ---
-goal: goals.d/filtered-notifications.md
+goal: goals.kb/filtered-notifications.md
 frequency: daily
 duration: "5-10 min"
 ---

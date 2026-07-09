@@ -1,5 +1,5 @@
 ---
-principle: principles.d/reciprocity.md
+principle: principles.kb/reciprocity.md
 priority: high
 metrics:
   - name: review request age

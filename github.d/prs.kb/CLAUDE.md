@@ -1,4 +1,4 @@
-# Maintaining prs.d/
+# Maintaining prs.kb/
 
 Add PRs needing tracking beyond routine triage. Remove when merged or closed.
 

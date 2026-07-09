@@ -1,5 +1,5 @@
 ---
-principle: principles.d/signal-over-noise.md
+principle: principles.kb/signal-over-noise.md
 priority: low
 metrics:
   - name: notification volume
